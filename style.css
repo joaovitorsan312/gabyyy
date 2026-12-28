@@ -1,0 +1,300 @@
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --pink: #ff36c7;
+  --light-pink: #ffc0ef;
+  --purple: #a855f7;
+  --light-purple: #d8a5ff;
+  --blue: #38bdf8;
+  --light-blue: #b9ecff;
+  --background: #03020a;
+}
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: var(--background);
+  font-family: Arial, Helvetica, sans-serif;
+  overscroll-behavior: none;
+}
+
+body {
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+
+#heartCanvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  z-index: 0;
+  pointer-events: none;
+  touch-action: none;
+}
+
+main {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+#startScreen {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  padding: 24px;
+  text-align: center;
+  background:
+    radial-gradient(
+      ellipse at center,
+      rgba(168, 85, 247, 0.15),
+      rgba(3, 2, 10, 0.97) 68%
+    );
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 0.8s ease, visibility 0.8s ease;
+  pointer-events: auto;
+}
+
+#startScreen.hide {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.intro {
+  color: var(--light-pink);
+  font-size: 10px;
+  letter-spacing: 5px;
+  text-shadow: 0 0 12px var(--pink);
+}
+
+#startScreen h1 {
+  color: #fff;
+  font-size: clamp(27px, 7vw, 43px);
+  font-weight: 500;
+  text-shadow:
+    0 0 10px var(--pink),
+    0 0 25px var(--purple);
+}
+
+#playButton {
+  position: relative;
+  z-index: 11;
+  width: 150px;
+  min-height: 54px;
+  border: 1px solid var(--light-pink);
+  border-radius: 40px;
+  background: linear-gradient(
+    110deg,
+    var(--pink),
+    var(--purple),
+    var(--blue)
+  );
+  color: white;
+  font-size: 15px;
+  font-weight: bold;
+  letter-spacing: 4px;
+  cursor: pointer;
+  pointer-events: auto;
+  touch-action: manipulation;
+  -webkit-appearance: none;
+  appearance: none;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+  -webkit-user-select: none;
+  box-shadow:
+    0 0 12px var(--pink),
+    0 0 28px rgba(168, 85, 247, 0.8);
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+#playButton:active {
+  transform: scale(0.94);
+  box-shadow: 0 0 35px var(--pink);
+}
+
+#playButton span {
+  font-size: 19px;
+}
+
+#playButton:focus-visible {
+  outline: 2px solid white;
+  outline-offset: 5px;
+}
+
+.start-caption {
+  color: #b9a8c8;
+  font-size: 12px;
+  letter-spacing: 1px;
+}
+
+#centerMessage {
+  position: absolute;
+  z-index: 3;
+  left: 50%;
+  top: 45%;
+  width: min(48vw, 220px);
+  transform: translate(-50%, -50%);
+  text-align: center;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 1.2s ease;
+}
+
+#centerMessage.show {
+  opacity: 1;
+  visibility: visible;
+}
+
+#centerMessage h2 {
+  color: white;
+  font-size: clamp(27px, 7vw, 43px);
+  font-weight: 600;
+  text-shadow:
+    0 0 8px var(--pink),
+    0 0 18px var(--purple),
+    0 0 30px var(--blue);
+}
+
+#typedWord {
+  min-height: 25px;
+  margin-top: 8px;
+  color: var(--light-pink);
+  font-size: clamp(14px, 4vw, 19px);
+  letter-spacing: 3px;
+  text-shadow: 0 0 12px var(--pink);
+}
+
+#signature {
+  position: absolute;
+  z-index: 7;
+  right: max(17px, env(safe-area-inset-right));
+  bottom: max(17px, env(safe-area-inset-bottom));
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  opacity: 0.9;
+}
+
+.logo-symbol {
+  width: 29px;
+  height: 29px;
+  display: grid;
+  place-items: center;
+  transform: rotate(45deg);
+  border: 1px solid var(--blue);
+  box-shadow: 0 0 10px var(--blue);
+}
+
+.logo-symbol span {
+  transform: rotate(-45deg);
+  color: white;
+  font-size: 14px;
+  font-weight: bold;
+  text-shadow: 0 0 8px var(--blue);
+}
+
+.logo-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.logo-text small {
+  color: var(--light-blue);
+  font-size: 7px;
+  letter-spacing: 2px;
+}
+
+.logo-text strong {
+  color: white;
+  font-size: 13px;
+  letter-spacing: 3px;
+  text-shadow: 0 0 9px var(--blue);
+}
+
+#hint {
+  position: absolute;
+  z-index: 6;
+  left: 17px;
+  bottom: max(23px, env(safe-area-inset-bottom));
+  color: #bca4d1;
+  font-size: 8px;
+  letter-spacing: 2px;
+  text-shadow: 0 0 8px var(--purple);
+}
+
+@media (max-width: 480px) {
+  #startScreen {
+    gap: 18px;
+    padding: 20px;
+  }
+
+  .intro {
+    font-size: 9px;
+    letter-spacing: 3px;
+  }
+
+  #startScreen h1 {
+    font-size: clamp(26px, 8vw, 36px);
+  }
+
+  #centerMessage {
+    width: 44vw;
+  }
+
+  #signature {
+    transform: scale(0.88);
+    transform-origin: bottom right;
+  }
+
+  #hint {
+    font-size: 7px;
+    letter-spacing: 1px;
+  }
+}
+
+@media (max-height: 550px) {
+  #startScreen {
+    gap: 12px;
+  }
+
+  #centerMessage {
+    top: 44%;
+  }
+
+  .intro {
+    font-size: 8px;
+  }
+
+  #startScreen h1 {
+    font-size: 26px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #startScreen,
+  #playButton,
+  #centerMessage {
+    transition-duration: 0.01ms;
+  }
+}
